@@ -1,4 +1,5 @@
- 
+"""Terminal-based 2-player Tic-Tac-Toe game."""
+
 
 BOARD_SIZE = 3
 PLAYER_NAMES = {"X": "Player X", "O": "Player O"}
@@ -76,5 +77,54 @@ def get_player_move(board, player):
             continue
 
         return row, col
+
+
+def switch_player(player):
+    """Return the other player's symbol."""
+    return "O" if player == "X" else "X"
+
+
+def show_instructions():
+    """Display a brief guide before the game starts."""
+    print("Welcome to Tic-Tac-Toe!")
+    print("Two players take turns placing X and O on the board.")
+    print("Enter your move as two numbers: row column")
+    print("Example: 1 2")
+
+
+def play_game():
+    """Run one full game of Tic-Tac-Toe."""
+    board = create_board()
+    current_player = "X"
+
+    show_instructions()
+
+    while True:
+        print_board(board)
+        row, col = get_player_move(board, current_player)
+        board[row][col] = current_player
+
+        if check_winner(board, current_player):
+            print_board(board)
+            print(f"{PLAYER_NAMES[current_player]} wins!")
+            break
+
+        if is_draw(board):
+            print_board(board)
+            print("It's a draw!")
+            break
+
+        current_player = switch_player(current_player)
+
+
+def ask_to_play_again():
+    """Ask the players whether they want to play another round."""
+    while True:
+        answer = input("Play again? (y/n): ").strip().lower()
+        if answer in {"y", "yes"}:
+            return True
+        if answer in {"n", "no"}:
+            return False
+        print("Please enter 'y' or 'n'.")
 
  
