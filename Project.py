@@ -1,6 +1,4 @@
-"""Terminal-based 2-player Tic-Tac-Toe game."""
-
-
+ 
 BOARD_SIZE = 3
 PLAYER_NAMES = {"X": "Player X", "O": "Player O"}
 
